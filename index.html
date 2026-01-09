@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Avenue Lounge - A refined dining experience in Bahawalnagar. Enjoy premium food, elegant ambiance, dine-in, drive-through & delivery services.">
+    <meta name="keywords" content="restaurant, lounge, Bahawalnagar, dining, food, delivery, drive-through">
+    <meta name="author" content="Avenue Lounge">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="theme-color" content="#2a2a2a">
+   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> 
+    <title>Avenue Lounge | Premium Dining in Bahawalnagar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #2a2a2a;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #d4af37;
+            --accent: #d4af37;
+            --card-bg: #333;
+            --shadow: rgba(212, 175, 55, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f9f6f1;
+            --bg-secondary: #fff;
+            --text-primary: #2a2a2a;
+            --text-secondary: #8b6914;
+            --accent: #8b6914;
+            --card-bg: #fff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-secondary);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px var(--shadow);
+            transition: background 0.4s ease;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--accent);
+            border: none;
+            color: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.3s, background 0.4s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%231a1a1a" width="1200" height="800"/><path fill="%23d4af37" opacity="0.1" d="M0 400 Q300 300 600 400 T1200 400 V800 H0 Z"/><circle cx="200" cy="150" r="80" fill="%23d4af37" opacity="0.05"/><circle cx="1000" cy="600" r="120" fill="%23d4af37" opacity="0.05"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .badges {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .badge {
+            background: var(--card-bg);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--shadow);
+        }
+
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow);
+            overflow: hidden;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+   
+        .menu-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.05);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--accent) 0%, var(--bg-secondary) 100%);
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .info-item i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--accent);
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-menu {
+            display: none;
+            background: var(--accent);
+            border: none;
+            color: var(--bg-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-secondary);
+                padding: 2rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .badges {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+    <nav>
+        <div class="logo">Avenue Lounge</div>
+        <button class="mobile-menu" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#menu">Menu</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Avenue Lounge</h1>
+        <p>A refined dining experience in Bahawalnagar</p>
+        <div class="badges">
+            <div class="badge">
+                <i class="fas fa-utensils"></i>
+                <span>Dine-in</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-car"></i>
+                <span>Drive-through</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-motorcycle"></i>
+                <span>No-contact Delivery</span>
+            </div>
+        </div>
+        <div class="cta-buttons">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="tel:+92632272099" class="btn btn-secondary">Call Now</a>
+            <a href="https://maps.google.com/?q=2774+45+Bahawalnagar,+Pakistan" target="_blank" class="btn btn-secondary">Get Directions</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Avenue Lounge</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Welcome to Avenue Lounge, where culinary excellence meets elegant ambiance. Located in the heart of Bahawalnagar, we pride ourselves on delivering an exceptional dining experience that combines premium quality food with a sophisticated lounge atmosphere.</p>
+                <p style="margin-top: 1rem;">Our menu features a carefully curated selection of dishes crafted with the finest ingredients, perfect for families, young professionals, and casual diners seeking a memorable meal.</p>
+                <p style="margin-top: 1rem; color: var(--accent); font-weight: bold; font-size: 1.3rem;">Average Price: Rs 1,000 – 2,000 per person</p>
+            </div>
+            <div class="about-image">
+                <img src="https://www.gdminteriors.com/wp-content/uploads/2022/04/Modern-Restaurant-Interior-Design-.png" alt="Avenue Lounge Interior" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px;">
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Services & Experience</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-couch"></i>
+                <h3>Dine-in Experience</h3>
+                <p>Enjoy our elegant lounge atmosphere with comfortable seating, premium lighting, and a relaxing ambiance perfect for any occasion.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-car-side"></i>
+                <h3>Drive-through</h3>
+                <p>Quick and convenient service for those on the go. Get your favorite meals without leaving your car.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-box"></i>
+                <h3>No-contact Delivery</h3>
+                <p>Safe and reliable delivery service bringing our premium food directly to your doorstep with complete hygiene standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Our Menu</h2>
+
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 2rem;">
+            Explore our diverse selection of premium dishes crafted with passion and quality ingredients.
+        </p>
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="https://facebook.com/pg/avenueloungeofficial/menu/" target="_blank" class="btn btn-primary">
+                <i class="fas fa-book-open"></i> View Full Menu
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Location & Contact</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h3>Address</h3>
+                        <p>DC Office Rd, Jahangeer Garden<br>Bahawalnagar, Pakistan<br>Plus Code: 2774+45 Bahawalnagar</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Phone</h3>
+                        <p><a href="tel:+92632272099" style="color: var(--text-primary); text-decoration: none;">+92 300 1676699</a></p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>Business Hours</h3>
+                        <p>Opens daily at 1:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.5!2d73.25!3d29.99!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDU5JzI0LjQiTiA3M8KwMTUnMDAuMCJF!5e0!3m2!1sen!2s!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Avenue Lounge</h3>
+                <p>A refined dining experience in Bahawalnagar</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone"></i> +92 300 1676699</p>
+                <p><i class="fas fa-map-marker-alt"></i> DC Office Rd, Jahangeer Garden</p>
+                <p>Bahawalnagar, Pakistan</p>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Opens daily at 1:00 PM</p>
+                <p style="margin-top: 1rem; color: var(--accent);">Dine-in • Drive-through • Delivery</p>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--accent);">
+            © 2026 Avenue Lounge. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            const currentTheme = body.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.className = 'fas fa-sun';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-moon';
+            }
+        }
+
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
